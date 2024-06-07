@@ -1,0 +1,133 @@
+﻿@model Proiect_Web.Models.HomeViewModel
+
+@{
+    ViewBag.Title = "Home Page";
+}
+
+<div class="container mt-5">
+    <h2 class="mb-4 text-center">Top Selling Products</h2>
+    <div class="row">
+        @foreach (var product in Model.TopSellingProducts)
+        {
+            <div class="col-md-4">
+                <div class="card mb-4 shadow-sm">
+             
+                    <div class="card-body">
+                        <h5 class="card-title">@product.ProductName</h5>
+                        <p class="card-text">@product.Description</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div class="btn-group">
+                                <a href="/Products/Details/@product.ProductId" class="btn btn-sm btn-info">Details</a>
+                                <!-- Add more buttons or actions as needed -->
+                            </div>
+                            <small class="text-muted">Price: $@product.Price</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    <h2 class="mb-4 text-center">Recently Viewed Products</h2>
+    <div class="row">
+        @foreach (var product in Model.RecentlyViewedProducts)
+        {
+            <div class="col-md-4">
+                <div class="card mb-4 shadow-sm">
+                    < class="card-img-top" alt="@product.ProductName" />
+                    <div class="card-body">
+                        <h5 class="card-title">@product.ProductName</h5>
+                        <p class="card-text">@product.Description</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div class="btn-group">
+                                <a href="/Products/Details/@product.ProductId" class="btn btn-sm btn-info">Details</a>
+                                <!-- Add more buttons or actions as needed -->
+                            </div>
+                            <small class="text-muted">Price: $@product.Price</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    <h1 class="mb-4 text-center">Product List</h1>
+    <form action="@Url.Action("Search", "Products")" method="get" class="form-inline mb-4">
+        <div class="input-group w-100">
+            <input type="text" name="searchTerm" class="form-control" placeholder="Search by product name..." />
+            <div class="input-group-append">
+                <button class="btn btn-primary" type="submit">Search</button>
+            </div>
+        </div>
+    </form>
+
+    <p class="text-center">
+        <a asp-action="Create" class="btn btn-success">Create New</a>
+    </p>
+
+    <table class="table table-striped">
+        <thead class="thead-dark">
+            <tr>
+                <th>@Html.DisplayNameFor(model => model.TopSellingProducts.First().ProductName)</th>
+                <th>@Html.DisplayNameFor(model => model.TopSellingProducts.First().Description)</th>
+                <th>@Html.DisplayNameFor(model => model.TopSellingProducts.First().Price)</th>
+                <th>@Html.DisplayNameFor(model => model.TopSellingProducts.First().ViewCount)</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.TopSellingProducts)
+            {
+                <tr>
+                    <td>@Html.DisplayFor(modelItem => item.ProductName)</td>
+                    <td>@Html.DisplayFor(modelItem => item.Description)</td>
+                    <td>@Html.DisplayFor(modelItem => item.Price)</td>
+                    <td>@Html.DisplayFor(modelItem => item.ViewCount)</td>
+                    <td>
+                        <a asp-controller="Products" asp-action="Edit" asp-route-id="@item.ProductId" class="btn btn-sm btn-warning">Edit</a>
+
+                        <a href="/Products/Details/@item.ProductId" class="btn btn-sm btn-info">Details</a>
+                        <a asp-action="Delete" asp-route-id="@item.ProductId" class="btn btn-sm btn-danger">Delete</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<style>
+    .container {
+        margin-top: 5%;
+    }
+
+    .card {
+        margin-bottom: 2rem;
+    }
+
+        .card img {
+            height: 200px;
+            object-fit: cover;
+        }
+
+    .pagination {
+        margin-top: 2rem;
+    }
+
+    .form-inline {
+        justify-content: center;
+    }
+
+        .form-inline .input-group {
+            width: 100%;
+            max-width: 600px;
+        }
+
+    .table thead {
+        background-color: #343a40;
+        color: white;
+    }
+
+    .btn-group {
+        margin-right: 5px;
+    }
+</style>

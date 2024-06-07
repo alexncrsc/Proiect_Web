@@ -1,0 +1,12 @@
+﻿@model List<YourNamespace.Models.Product>
+
+<h2 style="color: blue;">Auto</h2>
+
+@foreach (var product in Model)
+{
+    <div style="background-color: #f0f0f0; padding: 10px; margin-bottom: 10px;">
+        <h3>@product.ProductName</h3>
+        <p>@product.Description</p>
+        <!-- Add more product details as needed -->
+    </div>
+}

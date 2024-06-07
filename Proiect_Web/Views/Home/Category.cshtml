@@ -1,0 +1,63 @@
+﻿@model List<YourNamespace.Models.Product>
+
+@{
+    ViewBag.Title = $"{ViewBag.CategoryName} Category";
+}
+
+<div class="container mt-5">
+    <h2 class="mb-4 text-center">@ViewBag.CategoryName Category</h2>
+
+    <!-- Display products -->
+    <div class="row">
+        @foreach (var product in Model)
+        {
+            <div class="col-md-4">
+                <div class="card mb-4 shadow-sm">
+                   
+                    <div class="card-body">
+                        <h5 class="card-title">@product.ProductName</h5>
+                        <p class="card-text">@product.Description</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div class="btn-group">
+                                <a asp-controller="Products" asp-action="Details" asp-route-id="@product.ProductId" class="btn btn-sm btn-outline-secondary">View</a>
+                                <!-- Add more buttons or actions as needed -->
+                            </div>
+                            <small class="text-muted">Price: $@product.Price</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    <!-- Pagination links -->
+    <nav aria-label="Page navigation" class="mt-4">
+        <ul class="pagination justify-content-center">
+            @for (int i = 1; i <= ViewBag.TotalPages; i++)
+            {
+                <li class="page-item @(ViewBag.CurrentPage == i ? "active" : "")">
+                    <a class="page-link" asp-action="Category" asp-route-categoryName="@ViewBag.CategoryName" asp-route-page="@i">@i</a>
+                </li>
+            }
+        </ul>
+    </nav>
+</div>
+
+<style>
+    .container {
+        margin-top: 5%;
+    }
+
+    .card {
+        margin-bottom: 2rem;
+    }
+
+        .card img {
+            height: 200px;
+            object-fit: cover;
+        }
+
+    .pagination {
+        margin-top: 2rem;
+    }
+</style>
